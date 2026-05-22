@@ -86,7 +86,7 @@ export function ModeBar({
       )}
       <div className="flex items-center justify-between text-xs pt-1 border-t border-bg-border">
         <div className="text-ink-dim">
-          예상 소모 <span className="text-accent font-semibold">{formatCredits(cost)}</span>
+          이번 대화 예상 소모 <span className="text-accent font-semibold">{formatCredits(cost)}</span>
         </div>
         <div className="text-ink-dim">
           보유 {formatCredits(balance)} → 전송 후 {" "}

@@ -1,6 +1,7 @@
 import type { ChatMode, OutputLength } from "./types";
 
 // === 크레딧 (루아 크레딧 / C) 정책 ===
+// API 원가 기준 약 50%대 마진을 목표로 책정.
 
 export const MODE_LABEL: Record<ChatMode, string> = {
   quick: "빠른 대화",
@@ -11,19 +12,19 @@ export const MODE_LABEL: Record<ChatMode, string> = {
 };
 
 export const MODE_DESC: Record<ChatMode, string> = {
-  quick: "짧은 반응, 현재 상황 확인, 간단한 질문",
-  normal: "일반적인 국가 운영 대화, 정책 반응, 간단한 세계 반영",
-  detailed: "정치·경제·외교·군사·여론 반응, 사건 로그 자동 저장",
-  advanced: "장문 보고서, 복합 정치 상황, 선거, 외교갈등, 경제위기",
-  master: "전쟁, 쿠데타, 헌법 개정, 정권 붕괴 등 국가 비상사태",
+  quick: "가벼운 질문과 짧은 반응에 적합합니다.",
+  normal: "일반적인 시뮬레이션 대화에 적합합니다.",
+  detailed: "사건, 인물, 조직, 세계 상태를 더 자세히 반영합니다.",
+  advanced: "중요한 장면과 복합적인 상황에 적합한 고급 응답입니다.",
+  master: "세계관의 큰 전환점이나 매우 중요한 장면에 사용하는 최고급 응답입니다.",
 };
 
 export const MODE_BASE_COST: Record<ChatMode, number> = {
-  quick: 15,
-  normal: 35,
-  detailed: 75,
-  advanced: 150,
-  master: 300,
+  quick: 3,
+  normal: 8,
+  detailed: 18,
+  advanced: 70,
+  master: 150,
 };
 
 export const OUTPUT_LABEL: Record<OutputLength, string> = {
@@ -35,19 +36,19 @@ export const OUTPUT_LABEL: Record<OutputLength, string> = {
 };
 
 export const OUTPUT_DESC: Record<OutputLength, string> = {
-  short: "핵심 결과만 간단히 출력합니다.",
-  default: "일반적인 분량으로 응답합니다.",
-  long: "정책 결과, 주요 반응, 부작용을 자세히 설명합니다.",
-  veryLong: "정치·경제·외교·군사·여론을 나누어 장문 보고서로 출력합니다.",
-  max: "장기 파장, 세력별 반응, 사건 로그, 후속 위기까지 최대한 자세히 출력합니다.",
+  short: "핵심만 짧게 답합니다.",
+  default: "일반적인 분량으로 답합니다.",
+  long: "상황과 반응을 더 자세히 설명합니다.",
+  veryLong: "여러 관점과 장기 파장을 포함해 깊게 답합니다.",
+  max: "가능한 한 자세한 보고서형 응답을 생성합니다.",
 };
 
 export const OUTPUT_MULT: Record<OutputLength, number> = {
   short: 0.7,
   default: 1.0,
-  long: 1.8,
-  veryLong: 3.0,
-  max: 5.0,
+  long: 1.5,
+  veryLong: 2.3,
+  max: 3.5,
 };
 
 export function calculateCost(mode: ChatMode, output: OutputLength): number {
@@ -85,9 +86,9 @@ export const CREDIT_PACKS: CreditPack[] = [
 ];
 
 // === 유저노트 / 분석 비용 ===
-export const NOTE_FREE_LIMIT = 1000;
-export const NOTE_EXTRA_BLOCK = 2000;
-export const NOTE_EXTRA_COST = 15;
+export const NOTE_FREE_LIMIT = 2000;
+export const NOTE_EXTRA_BLOCK = 5000;
+export const NOTE_EXTRA_COST = 10;
 
 export function activeNoteCost(activeChars: number): number {
   const over = Math.max(0, activeChars - NOTE_FREE_LIMIT);
@@ -95,12 +96,12 @@ export function activeNoteCost(activeChars: number): number {
 }
 
 export const ANALYSIS_COSTS = {
-  basic: 75,
-  detailed: 175,
-  ultra: 350,
-  reanalyze_per_10k: 75,
-  ultra_db_per_10k: 120,
-  consistency: 175,
+  basic: 30,
+  detailed: 80,
+  ultra: 160,
+  reanalyze_per_10k: 30,
+  ultra_db_per_10k: 60,
+  consistency: 80,
 } as const;
 
 export type AnalysisDepth = "basic" | "detailed" | "ultra";

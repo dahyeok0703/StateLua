@@ -25,10 +25,10 @@ import {
   NOTE_EXTRA_COST,
 } from "@/lib/credits";
 import { DEMO_USER_NOTE } from "@/lib/demo";
-import { Loader2, Save, Sparkles, Send } from "lucide-react";
+import { Loader2, Save, Sparkles, Send, Crown, Lock } from "lucide-react";
 import { formatCredits } from "@/lib/utils";
 
-const GENRES: Genre[] = [
+const NATION_GENRES: Genre[] = [
   "현대정치",
   "대체역사",
   "전쟁위기",
@@ -37,6 +37,19 @@ const GENRES: Genre[] = [
   "SF국가",
   "도시국가",
   "제국운영",
+];
+
+type CategoryKey = "nation" | "wuxia" | "fantasy" | "soccer" | "life" | "company" | "alt-history" | "free";
+
+const CATEGORIES: { key: CategoryKey; label: string; available: boolean }[] = [
+  { key: "nation", label: "국가 운영 시뮬", available: true },
+  { key: "wuxia", label: "무협 시뮬", available: false },
+  { key: "fantasy", label: "판타지 시뮬", available: false },
+  { key: "soccer", label: "축구선수 시뮬", available: false },
+  { key: "life", label: "인생 시뮬", available: false },
+  { key: "company", label: "기업 운영 시뮬", available: false },
+  { key: "alt-history", label: "대체역사 시뮬", available: false },
+  { key: "free", label: "자유 시뮬", available: false },
 ];
 
 const ROLES: LeaderRole[] = [
@@ -65,6 +78,7 @@ const DEPTHS: AnalysisDepth[] = ["basic", "detailed", "ultra"];
 
 export default function NewSimPage() {
   const router = useRouter();
+  const [category, setCategory] = useState<CategoryKey>("nation");
   const [title, setTitle] = useState("새 시뮬레이션");
   const [genre, setGenre] = useState<Genre>("현대정치");
   const [role, setRole] = useState<LeaderRole>("대통령");
@@ -84,8 +98,8 @@ export default function NewSimPage() {
     ensureInitialized();
     setCredits(getCredits());
     const handler = () => setCredits(getCredits());
-    window.addEventListener("statelua:update", handler);
-    return () => window.removeEventListener("statelua:update", handler);
+    window.addEventListener("simora:update", handler);
+    return () => window.removeEventListener("simora:update", handler);
   }, []);
 
   const noteCost = activeNoteCost(activeLimit);
@@ -180,16 +194,51 @@ export default function NewSimPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold">새 시뮬레이션 만들기</h1>
+        <h1 className="text-2xl font-semibold">새 시뮬레이션 챗봇 만들기</h1>
         <p className="text-sm text-ink-soft mt-1">
-          유저노트는 자유롭게 작성하고 저장할 수 있습니다. 다만 AI가 실제 대화에 반영하는
-          <span className="text-accent"> 활성 유저노트 범위</span>와
-          <span className="text-accent"> 세계관 분석</span>에는 루아 크레딧이 소모됩니다.
+          유저노트로 챗봇의 세계관, 인물, 규칙, 상황을 설정하세요. 현재 베타에서는{" "}
+          <span className="text-accent">국가 운영 시뮬 챗봇</span>을 만들 수 있습니다.
         </p>
       </div>
 
+      <section className="card p-4 space-y-3">
+        <div className="label mb-0">시뮬 카테고리</div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+          {CATEGORIES.map((c) => (
+            <button
+              key={c.key}
+              onClick={() => c.available && setCategory(c.key)}
+              disabled={!c.available}
+              className={`card-soft p-3 text-left transition-colors ${
+                category === c.key && c.available
+                  ? "border-accent"
+                  : c.available
+                  ? "hover:border-bg-hover"
+                  : "opacity-50 cursor-not-allowed"
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <div className="font-medium text-ink text-sm">{c.label}</div>
+                {c.available ? (
+                  <span className="badge-accent text-[10px]">BETA</span>
+                ) : (
+                  <Lock className="w-3 h-3 text-ink-dim" />
+                )}
+              </div>
+              <div className="text-[11px] text-ink-dim mt-1">
+                {c.available ? "지금 만들 수 있음" : "Coming Soon"}
+              </div>
+            </button>
+          ))}
+        </div>
+      </section>
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="card p-4 space-y-3">
+          <div className="flex items-center gap-2 text-xs text-ink-dim">
+            <Crown className="w-3.5 h-3.5 text-accent" />
+            국가 운영 시뮬 베타 — 기본 정보
+          </div>
           <Field label="시뮬레이션 제목">
             <input className="input" value={title} onChange={(e) => setTitle(e.target.value)} />
           </Field>
@@ -205,7 +254,7 @@ export default function NewSimPage() {
         </div>
         <div className="card p-4 space-y-3">
           <Field label="장르">
-            <Select value={genre} options={GENRES} onChange={(v) => setGenre(v as Genre)} />
+            <Select value={genre} options={NATION_GENRES} onChange={(v) => setGenre(v as Genre)} />
           </Field>
           <Field label="지도자 역할">
             <Select value={role} options={ROLES} onChange={(v) => setRole(v as LeaderRole)} />
@@ -224,12 +273,16 @@ export default function NewSimPage() {
           <div className="label mb-0">유저노트</div>
           <button className="btn-ghost" onClick={loadDemo}>데모 유저노트 불러오기</button>
         </div>
+        <p className="text-xs text-ink-dim">
+          유저노트는 자유롭게 작성하고 저장할 수 있습니다. 다만 AI가 실제 대화에 반영하는
+          활성 유저노트 범위와 세계관 분석에는 루아 크레딧이 소모됩니다.
+        </p>
         <textarea
           value={note}
           onChange={(e) => setNote(e.target.value)}
           rows={14}
           className="input font-mono text-[12px]"
-          placeholder="국가 설정, 정치 지형, 인물, 외교 관계, 사회 갈등 등 자유롭게 작성하세요."
+          placeholder="세계관, 정치 지형, 인물, 외교 관계, 사회 갈등 등 자유롭게 작성하세요. 길이 제한 없음."
         />
         <div className="card-soft p-3 space-y-2">
           <div className="flex items-center justify-between text-xs">
@@ -250,6 +303,10 @@ export default function NewSimPage() {
           <div className="flex items-center justify-between text-xs">
             <div>활성 {activeLimit.toLocaleString()}자 / 전체 {note.length.toLocaleString()}자</div>
             <div>추가 비용 {formatCredits(noteCost)}/회</div>
+          </div>
+          <div className="text-[11px] text-ink-dim">
+            기본 {NOTE_FREE_LIMIT.toLocaleString()}자까지는 무료로 활성 반영됩니다. 더 긴 유저노트를 AI가 반영하려면{" "}
+            {NOTE_EXTRA_BLOCK.toLocaleString()}자당 {NOTE_EXTRA_COST}C가 추가로 필요합니다.
           </div>
         </div>
       </div>

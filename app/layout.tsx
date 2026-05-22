@@ -3,9 +3,9 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 
 export const metadata: Metadata = {
-  title: "StateLua by PeixeLua",
+  title: "Simora by PeixeLua — AI 시뮬레이션 챗봇",
   description:
-    "유저노트 기반 AI 국가 운영 시뮬레이션 챗봇. 긴 세계관을 작성하고, AI와 함께 정치·경제·외교·군사를 운영하세요.",
+    "Simora는 유저노트, 사건 로그, 인물 기억, 세계 상태를 바탕으로 장기 대화를 이어가는 AI 시뮬레이션 챗봇 플랫폼입니다. 현재는 첫 번째 베타 모드로 국가 운영 시뮬 챗봇을 제공합니다.",
 };
 
 export default function RootLayout({

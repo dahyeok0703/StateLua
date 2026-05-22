@@ -5,10 +5,11 @@ import {
   ArrowRight,
   Database,
   Scroll,
-  Globe2,
+  Brain,
   Coins,
   Sparkles,
-  Brain,
+  Layers,
+  MessageSquare,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ensureInitialized, getSimulations } from "@/lib/store";
@@ -27,70 +28,105 @@ export default function LandingPage() {
       <section className="text-center space-y-6">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/30 text-accent text-xs">
           <Sparkles className="w-3.5 h-3.5" />
-          유저노트 기반 AI 국가 운영 시뮬레이션 챗봇
+          Simora — AI 시뮬레이션 챗봇 플랫폼
         </div>
         <h1 className="text-3xl md:text-5xl font-bold tracking-tight leading-tight">
-          당신이 작성한 세계관이
+          당신이 만든 설정으로
           <br />
-          곧 <span className="text-accent">국가 운영 시뮬레이션</span>이 됩니다.
+          <span className="text-accent">AI 챗봇</span>이 움직입니다.
         </h1>
-        <p className="text-ink-soft md:text-lg max-w-2xl mx-auto">
-          긴 유저노트, AI 자동 DB, 사건 로그, 인물/조직 기억을 기반으로 장기 국가 운영
-          대화를 이어가는 AI 시뮬레이션 챗봇.
+        <p className="text-ink-soft md:text-lg max-w-2xl mx-auto leading-relaxed">
+          Simora는 유저노트, 사건 로그, 인물 기억, 세계 상태를 바탕으로 장기 대화를
+          이어가는 AI 시뮬레이션 챗봇 플랫폼입니다. 현재는 첫 번째 베타 모드로{" "}
+          <span className="text-ink">국가 운영 시뮬 챗봇</span>을 제공합니다.
         </p>
-        <div className="flex items-center justify-center gap-3 pt-2">
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link href="/new" className="btn-primary text-base px-5 py-2.5">
-            새 시뮬레이션 만들기
+            국가 운영 시뮬 시작하기
             <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
             href={demoId ? `/sim/${demoId}` : "/new"}
             className="btn-outline text-base px-5 py-2.5"
           >
-            데모 체험하기
+            데모 챗봇 체험하기
+          </Link>
+          <Link href="/new" className="btn-ghost text-base px-5 py-2.5">
+            내 시뮬레이션 만들기
           </Link>
         </div>
         <div className="text-xs text-ink-dim pt-2">
-          신규 가입 시 <span className="text-accent">2,000C</span> 무료 지급 · 결제는 데모 모드 (Mock)
+          신규 가입 시 <span className="text-accent">2,000C</span> 무료 지급 · 구독 없음 · 결제는 데모 모드 (Mock)
         </div>
       </section>
 
       <section className="mt-16 md:mt-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
         <FeatureCard
           icon={<Scroll className="w-5 h-5" />}
-          title="긴 유저노트 기반"
-          body="수만 자의 세계관을 작성해도 자유롭게 저장. AI가 반영할 활성 범위만 크레딧으로 조절합니다."
-        />
-        <FeatureCard
-          icon={<Database className="w-5 h-5" />}
-          title="AI 자동 세계관 DB"
-          body="유저노트를 분석해 인물·조직·지역·외교관계를 구조화된 DB로 추출합니다."
+          title="유저노트 기반 챗봇"
+          body="원하는 세계관, 규칙, 인물, 상황을 유저노트에 적으면 AI가 그 설정을 바탕으로 대화를 이어갑니다."
         />
         <FeatureCard
           icon={<Brain className="w-5 h-5" />}
-          title="장기 사건 로그 기억"
-          body="대화 중 발생한 사건을 자동 기록. 이후 AI가 일관되게 후속 결과를 만들어냅니다."
+          title="장기 기억"
+          body="사건 로그, 인물 관계, 세계 상태를 저장해 긴 시뮬레이션 대화가 끊기지 않도록 설계합니다."
         />
         <FeatureCard
-          icon={<Globe2 className="w-5 h-5" />}
-          title="정치·경제·외교·군사"
-          body="여론, 의회, 시장, 동맹국까지 다층 반응을 보고서 형식으로 시뮬레이션합니다."
+          icon={<Database className="w-5 h-5" />}
+          title="AI 자동 DB"
+          body="AI가 유저노트와 대화 내용을 바탕으로 인물, 조직, 지역, 사건을 자동 정리합니다."
+        />
+        <FeatureCard
+          icon={<Layers className="w-5 h-5" />}
+          title="다양한 시뮬레이션 확장"
+          body="현재는 국가 운영 시뮬 베타를 제공하며, 이후 무협, 판타지, 스포츠, 인생 시뮬 등으로 확장할 수 있습니다."
         />
         <FeatureCard
           icon={<Coins className="w-5 h-5" />}
-          title="크레딧 기반 과금"
-          body="구독제 없음. 대화 모드와 출력량에 따라 루아 크레딧이 차감됩니다."
+          title="크레딧 기반 사용"
+          body="구독제 없이 필요한 만큼 루아 크레딧을 사용합니다. 대화 모드와 출력량에 따라 소모량이 달라집니다."
         />
       </section>
 
-      <section className="mt-20 card p-6 md:p-8">
-        <h2 className="text-xl font-semibold mb-2">StateLua는 턴제 게임이 아닙니다.</h2>
-        <p className="text-ink-soft text-sm leading-relaxed">
-          이 서비스는 “다음 턴” 버튼을 누르는 게임이 아닙니다. AI 챗봇과 자유롭게 대화하며
-          대통령·총리·국왕·황제·독재자·반군 지도자·도시국가 지도자 등 다양한 역할로 국가를
-          운영하는 <span className="text-accent">시뮬레이션 대화</span>입니다. 모든 결과는
-          시뮬레이션상 가상의 결과이며, 실제 정치 선동·범죄 조언과는 무관합니다.
-        </p>
+      <section className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="card p-6 md:p-8">
+          <div className="flex items-center gap-2 text-accent text-xs mb-3">
+            <MessageSquare className="w-4 h-4" />
+            CHAT-FIRST
+          </div>
+          <h2 className="text-xl font-semibold mb-2">챗봇과 대화하듯 진행하는 장기 기억형 시뮬레이션</h2>
+          <p className="text-ink-soft text-sm leading-relaxed">
+            Simora는 “다음” 버튼을 누르는 게임이 아닙니다. 메신저처럼 AI와 자유롭게
+            대화하며 세계관을 진행합니다. AI는 당신이 적은 설정과 지금까지 일어난
+            사건을 기억하면서 다음 응답을 만듭니다.
+          </p>
+        </div>
+        <div className="card p-6 md:p-8">
+          <div className="flex items-center gap-2 text-info text-xs mb-3">
+            <Layers className="w-4 h-4" />
+            ROADMAP
+          </div>
+          <h2 className="text-xl font-semibold mb-2">앞으로 추가될 시뮬 챗봇</h2>
+          <div className="flex flex-wrap gap-1.5">
+            <span className="badge-accent">국가 운영 시뮬 · BETA</span>
+            <span className="badge">무협 시뮬 · Coming Soon</span>
+            <span className="badge">판타지 시뮬 · Coming Soon</span>
+            <span className="badge">축구선수 시뮬 · Coming Soon</span>
+            <span className="badge">인생 시뮬 · Coming Soon</span>
+            <span className="badge">기업 운영 시뮬 · Coming Soon</span>
+            <span className="badge">대체역사 시뮬 · Coming Soon</span>
+            <span className="badge">자유 시뮬 · Coming Soon</span>
+          </div>
+          <div className="mt-4">
+            <Link href="/chatbots" className="text-accent text-sm hover:underline">
+              시뮬 챗봇 목록 보기 →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-10 text-center text-xs text-ink-dim">
+        Simora by PeixeLua · 시뮬레이션상 결과만 출력되며 실제 정치 선동·범죄 조언과 무관합니다.
       </section>
     </div>
   );

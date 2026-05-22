@@ -19,7 +19,7 @@ import type {
 import { uid, nowIso } from "./utils";
 import { buildDemo } from "./demo";
 
-const ROOT_KEY = "statelua/v1";
+const ROOT_KEY = "simora/v1";
 const DEFAULT_USER_ID = "demo-user";
 const INITIAL_CREDITS = 2000;
 
@@ -83,7 +83,7 @@ function read(): StoreShape {
 function write(s: StoreShape) {
   if (typeof window === "undefined") return;
   window.localStorage.setItem(ROOT_KEY, JSON.stringify(s));
-  window.dispatchEvent(new CustomEvent("statelua:update"));
+  window.dispatchEvent(new CustomEvent("simora:update"));
 }
 
 export function ensureInitialized(): StoreShape {
@@ -354,5 +354,5 @@ export function saveSettings(patch: Partial<StoreShape["settings"]>) {
 export function resetAll() {
   if (typeof window === "undefined") return;
   window.localStorage.removeItem(ROOT_KEY);
-  window.dispatchEvent(new CustomEvent("statelua:update"));
+  window.dispatchEvent(new CustomEvent("simora:update"));
 }

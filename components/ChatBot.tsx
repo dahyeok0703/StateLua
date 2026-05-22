@@ -64,8 +64,8 @@ export function ChatBot({
       setCredits(getCredits());
       setMessages(getMessages(simulation.id));
     };
-    window.addEventListener("statelua:update", refresh);
-    return () => window.removeEventListener("statelua:update", refresh);
+    window.addEventListener("simora:update", refresh);
+    return () => window.removeEventListener("simora:update", refresh);
   }, [simulation.id]);
 
   useEffect(() => {
@@ -249,7 +249,7 @@ export function ChatBot({
                 send();
               }
             }}
-            placeholder="국가 운영 시뮬레이션에 메시지를 입력하세요. Ctrl/⌘+Enter 로 전송."
+            placeholder="AI에게 지시하거나, 질문하거나, 상황을 진행해보세요. (Ctrl/⌘+Enter 전송)"
             className="input flex-1 min-h-[80px] resize-y"
             disabled={busy}
           />
@@ -260,7 +260,7 @@ export function ChatBot({
           >
             <div className="flex items-center gap-2">
               <Send className="w-4 h-4" />
-              {formatCredits(totalCost)} 사용하고 전송
+              {formatCredits(totalCost)} 사용하고 보내기
             </div>
             <div className="text-[10px] opacity-75 mt-0.5">
               {MODE_LABEL[mode]} · {OUTPUT_LABEL[output]}

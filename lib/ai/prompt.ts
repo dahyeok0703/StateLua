@@ -3,7 +3,7 @@ import type { ChatMode, OutputLength } from "@/lib/types";
 import { OUTPUT_LABEL, MODE_LABEL } from "@/lib/credits";
 
 export function buildSystemPrompt(sim: Simulation): string {
-  return `당신은 "StateLua"라는 AI 국가 운영 시뮬레이션의 시뮬레이션 엔진입니다.
+  return `당신은 "Simora"라는 AI 시뮬레이션 챗봇 플랫폼의 시뮬레이션 엔진입니다. 현재 동작 모드는 "국가 운영 시뮬 베타"입니다.
 
 [원칙]
 1. 사용자가 작성한 유저노트를 최상위 세계관 규칙으로 존중합니다.

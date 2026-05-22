@@ -106,7 +106,7 @@ function fabricateReply(req: AIChatRequest): string {
     sections.push(`### ${s.title}\n${s.body.join("\n\n")}`);
   }
 
-  const header = `> 시뮬레이션 응답 — 모드: ${req.mode}, 출력량: ${req.output}\n> (Mock AI Provider — 실제 API 키가 설정되면 자동으로 전환됩니다.)`;
+  const header = `> Simora 시뮬레이션 응답 — 모드: ${req.mode}, 출력량: ${req.output}\n> (Mock AI Provider — 실제 API 키가 설정되면 자동으로 전환됩니다.)`;
   const intro = `## ${pick(["대통령 집무실 보고", "총리 비서실 메모", "참모진 통합 브리핑", "국가전략실 보고"], h)}\n\n사용자 지시: **"${req.userMessage.slice(0, 80)}${req.userMessage.length > 80 ? "..." : ""}"**`;
 
   return [header, intro, ...sections].join("\n\n");

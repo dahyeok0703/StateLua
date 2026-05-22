@@ -41,8 +41,8 @@ export function SidePanels({ simId }: { simId: string }) {
 
   useEffect(() => {
     const handler = () => force((x) => x + 1);
-    window.addEventListener("statelua:update", handler);
-    return () => window.removeEventListener("statelua:update", handler);
+    window.addEventListener("simora:update", handler);
+    return () => window.removeEventListener("simora:update", handler);
   }, []);
 
   return (
@@ -96,7 +96,7 @@ function NotesTab({ simId }: { simId: string }) {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between text-xs text-ink-dim">
-        <span>저장 자체는 무료. AI 반영 범위에만 크레딧이 소모됩니다.</span>
+        <span>저장은 무료 · AI 반영 범위와 분석에만 크레딧 소모</span>
         <span>{text.length.toLocaleString()}자</span>
       </div>
       <textarea

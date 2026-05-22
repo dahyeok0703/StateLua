@@ -24,8 +24,8 @@ export default function CreditsPage() {
       setLedger(getLedger());
     };
     refresh();
-    window.addEventListener("statelua:update", refresh);
-    return () => window.removeEventListener("statelua:update", refresh);
+    window.addEventListener("simora:update", refresh);
+    return () => window.removeEventListener("simora:update", refresh);
   }, []);
 
   function mockCharge(packId: string) {
@@ -37,6 +37,15 @@ export default function CreditsPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 space-y-6">
+      <header className="space-y-1">
+        <h1 className="text-2xl font-semibold">크레딧</h1>
+        <p className="text-sm text-ink-soft">
+          Simora는 구독제 없이 루아 크레딧을 사용하는 AI 시뮬레이션 챗봇입니다. 대화 모드와
+          출력량에 따라 소모 크레딧이 달라집니다. 비싼 모드일수록 더 강한 AI 모델과 더 깊은
+          기억 반영을 사용합니다.
+        </p>
+      </header>
+
       <div className="card p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div>
           <div className="text-sm text-ink-soft">현재 보유 루아 크레딧</div>
@@ -49,6 +58,14 @@ export default function CreditsPage() {
           <Info className="w-4 h-4 text-warn shrink-0 mt-0.5" />
           현재 결제는 데모 모드입니다. 실제 결제 연동 전까지 크레딧은 테스트 용도로만 사용됩니다.
         </div>
+      </div>
+
+      <div className="card p-4 grid grid-cols-1 md:grid-cols-5 gap-3 text-xs">
+        <PriceRow mode="빠른 대화" base="3C" desc="가벼운 질문 / 짧은 반응" />
+        <PriceRow mode="기본 시뮬" base="8C" desc="일반적인 시뮬 대화" />
+        <PriceRow mode="상세 시뮬" base="18C" desc="사건·인물·세계 상태 반영" />
+        <PriceRow mode="고급 시뮬" base="70C" desc="장문 보고서 / 중요한 분기" />
+        <PriceRow mode="마스터 시뮬" base="150C" desc="세계관 전환점 / 최고급 응답" />
       </div>
 
       <div>
@@ -106,6 +123,18 @@ export default function CreditsPage() {
           ))}
         </div>
       </div>
+    </div>
+  );
+}
+
+function PriceRow({ mode, base, desc }: { mode: string; base: string; desc: string }) {
+  return (
+    <div className="card-soft p-2.5">
+      <div className="flex items-center justify-between">
+        <div className="font-medium text-ink">{mode}</div>
+        <span className="badge-accent">{base}</span>
+      </div>
+      <div className="text-ink-dim mt-1">{desc}</div>
     </div>
   );
 }

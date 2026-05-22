@@ -8,6 +8,15 @@ import { cn } from "@/lib/utils";
 import { ensureInitialized, getCredits } from "@/lib/store";
 import { formatCredits } from "@/lib/utils";
 
+const NAV: { href: string; label: string; match?: (p: string) => boolean }[] = [
+  { href: "/", label: "홈", match: (p) => p === "/" },
+  { href: "/chatbots", label: "시뮬 챗봇", match: (p) => p.startsWith("/chatbots") },
+  { href: "/new", label: "국가 운영 베타", match: (p) => p === "/new" || p.startsWith("/sim/") },
+  { href: "/credits", label: "크레딧", match: (p) => p.startsWith("/credits") },
+  { href: "/my", label: "내 시뮬레이션", match: (p) => p.startsWith("/my") },
+  { href: "/settings", label: "설정", match: (p) => p.startsWith("/settings") },
+];
+
 export function Header() {
   const pathname = usePathname();
   const [credits, setCredits] = useState<number>(0);
@@ -18,41 +27,49 @@ export function Header() {
     setMounted(true);
     setCredits(getCredits());
     const handler = () => setCredits(getCredits());
-    window.addEventListener("statelua:update", handler);
+    window.addEventListener("simora:update", handler);
     window.addEventListener("storage", handler);
     return () => {
-      window.removeEventListener("statelua:update", handler);
+      window.removeEventListener("simora:update", handler);
       window.removeEventListener("storage", handler);
     };
   }, []);
 
-  const linkCls = (href: string) =>
+  const linkCls = (active: boolean) =>
     cn(
-      "px-3 py-1.5 rounded-md text-sm transition-colors",
-      pathname === href
+      "px-3 py-1.5 rounded-md text-sm transition-colors whitespace-nowrap",
+      active
         ? "text-ink bg-bg-hover"
         : "text-ink-soft hover:text-ink hover:bg-bg-hover"
     );
 
   return (
     <header className="sticky top-0 z-30 border-b border-bg-border bg-bg/85 backdrop-blur">
-      <div className="mx-auto max-w-7xl px-4 h-14 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 group">
+      <div className="mx-auto max-w-7xl px-4 h-14 flex items-center justify-between gap-4">
+        <Link href="/" className="flex items-center gap-2 group shrink-0">
           <span className="w-8 h-8 rounded-md bg-accent/15 border border-accent/40 flex items-center justify-center group-hover:bg-accent/25">
             <Sparkles className="w-4 h-4 text-accent" />
           </span>
           <div className="leading-tight">
-            <div className="text-sm font-semibold tracking-tight">StateLua</div>
+            <div className="text-sm font-semibold tracking-tight">Simora</div>
             <div className="text-[10px] text-ink-dim">by PeixeLua</div>
           </div>
         </Link>
-        <nav className="hidden md:flex items-center gap-1">
-          <Link href="/" className={linkCls("/")}>홈</Link>
-          <Link href="/new" className={linkCls("/new")}>새 시뮬레이션</Link>
-          <Link href="/credits" className={linkCls("/credits")}>크레딧</Link>
-          <Link href="/settings" className={linkCls("/settings")}>설정</Link>
+        <nav className="hidden md:flex items-center gap-1 overflow-x-auto">
+          {NAV.map((n) => (
+            <Link
+              key={n.href}
+              href={n.href}
+              className={linkCls(n.match ? n.match(pathname) : pathname === n.href)}
+            >
+              {n.label}
+              {n.href === "/new" && (
+                <span className="ml-1.5 text-[10px] text-accent">BETA</span>
+              )}
+            </Link>
+          ))}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <Link href="/credits" className="badge-accent gap-1 hidden sm:inline-flex">
             <Coins className="w-3.5 h-3.5" />
             {mounted ? formatCredits(credits) : "—"}
