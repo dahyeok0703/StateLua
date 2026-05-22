@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ensureInitialized, getSimulations } from "@/lib/store";
 import type { Simulation } from "@/lib/types";
-import { Crown, Plus } from "lucide-react";
+import { Crown, Plus, ChevronRight, MessageCircle } from "lucide-react";
 
 export default function MySimulationsPage() {
   const [sims, setSims] = useState<Simulation[]>([]);
@@ -17,59 +17,61 @@ export default function MySimulationsPage() {
     return () => window.removeEventListener("simora:update", refresh);
   }, []);
 
+  const sorted = sims.slice().sort((a, b) => b.updated_at.localeCompare(a.updated_at));
+
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 space-y-6">
-      <header className="flex items-center justify-between">
+    <div className="px-5 pt-3 pb-6 space-y-4">
+      <header className="flex items-end justify-between pt-1">
         <div>
-          <h1 className="text-2xl font-semibold">내 시뮬레이션</h1>
-          <p className="text-sm text-ink-soft mt-1">
-            저장된 시뮬레이션 챗봇 목록입니다. 새 시뮬레이션을 만들거나 기존 챗봇을 이어서 진행하세요.
+          <h1 className="text-xl font-bold">채팅</h1>
+          <p className="text-xs text-ink-soft mt-0.5">
+            내가 만든 시뮬 챗봇을 이어서 진행하세요.
           </p>
         </div>
-        <Link href="/new" className="btn-primary">
-          <Plus className="w-4 h-4" />
-          새 시뮬레이션
+        <Link href="/new" className="btn-primary text-xs px-3 py-2">
+          <Plus className="w-3.5 h-3.5" />
+          새로 만들기
         </Link>
       </header>
 
-      {sims.length === 0 ? (
-        <div className="card p-10 text-center text-ink-dim">
-          아직 만든 시뮬레이션이 없습니다.
-          <div className="mt-3">
-            <Link href="/new" className="btn-outline">새 시뮬레이션 만들기</Link>
+      {sorted.length === 0 ? (
+        <div className="card-lg p-8 text-center space-y-3">
+          <div className="avatar bg-bg-soft text-ink-dim mx-auto">
+            <MessageCircle className="w-5 h-5" />
           </div>
+          <div className="text-sm text-ink-soft">
+            아직 진행 중인 시뮬 챗봇이 없습니다.
+          </div>
+          <Link href="/new" className="btn-primary inline-flex">
+            첫 시뮬 챗봇 만들기
+          </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-          {sims
-            .slice()
-            .sort((a, b) => b.updated_at.localeCompare(a.updated_at))
-            .map((s) => (
-              <Link
-                key={s.id}
-                href={`/sim/${s.id}`}
-                className="card p-4 hover:border-accent/40 transition-colors block"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="badge-accent">국가 운영 베타</span>
-                  <span className="text-[10px] text-ink-dim">
-                    {new Date(s.updated_at).toLocaleDateString("ko-KR")}
-                  </span>
+        <div className="space-y-2">
+          {sorted.map((s) => (
+            <Link
+              key={s.id}
+              href={`/sim/${s.id}`}
+              className="card-lg p-3.5 flex items-center gap-3 hover:border-lime/40 hover:-translate-y-0.5 active:scale-[0.99] transition-all"
+            >
+              <div className="avatar bg-lime/15 border border-lime/40 text-lime">
+                <Crown className="w-5 h-5" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-1.5 truncate">
+                  <span className="font-semibold text-ink truncate">{s.title}</span>
+                  <span className="badge-accent shrink-0">BETA</span>
                 </div>
-                <div className="mt-3 font-semibold text-ink">{s.title}</div>
-                <div className="mt-1 text-xs text-ink-soft flex items-center gap-1">
-                  <Crown className="w-3 h-3 text-accent" />
-                  {s.leader_role} · {s.leader_name}
+                <div className="text-[11px] text-ink-soft mt-0.5 truncate">
+                  {s.leader_role} · {s.leader_name} · {s.country_name}
                 </div>
-                <div className="mt-2 flex flex-wrap gap-1">
-                  <span className="badge">{s.genre}</span>
-                  <span className="badge">{s.realism_level}</span>
+                <div className="text-[10px] text-ink-dim mt-0.5">
+                  최근 업데이트 {new Date(s.updated_at).toLocaleString("ko-KR")}
                 </div>
-                <div className="mt-3 text-xs text-ink-dim">
-                  {s.country_name} · {s.current_date_label}
-                </div>
-              </Link>
-            ))}
+              </div>
+              <ChevronRight className="w-4 h-4 text-ink-dim shrink-0" />
+            </Link>
+          ))}
         </div>
       )}
     </div>

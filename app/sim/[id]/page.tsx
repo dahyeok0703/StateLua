@@ -4,15 +4,20 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { ensureInitialized, getSimulation, getWorld } from "@/lib/store";
 import type { Simulation, WorldState } from "@/lib/types";
+import { ChatBot } from "@/components/ChatBot";
+import { ChatHeader } from "@/components/ChatHeader";
+import { Drawer } from "@/components/Drawer";
 import { StatPanel } from "@/components/StatPanel";
 import { SidePanels } from "@/components/SidePanels";
-import { ChatBot } from "@/components/ChatBot";
+import { cn } from "@/lib/utils";
 
 export default function SimulationPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const [simulation, setSimulation] = useState<Simulation | null>(null);
   const [world, setWorld] = useState<WorldState | null>(null);
+  const [panelTab, setPanelTab] = useState<"stats" | "memory">("stats");
+  const [panelOpen, setPanelOpen] = useState(false);
 
   useEffect(() => {
     ensureInitialized();
@@ -33,33 +38,54 @@ export default function SimulationPage() {
 
   if (!simulation || !world) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-20 text-center text-ink-dim">
+      <div className="py-20 text-center text-ink-dim text-sm">
         시뮬레이션을 불러오는 중...
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-[1600px] px-4 py-4 space-y-3">
-      <div className="card-soft px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div className="flex items-center gap-2">
-          <span className="font-semibold text-ink">Simora 시뮬레이션 챗봇</span>
-          <span className="text-ink-dim">·</span>
-          <span className="badge-accent">현재 모드: 국가 운영 시뮬 베타</span>
+    <div className="flex flex-col h-[100dvh] md:h-[calc(100vh-32px)] relative overflow-hidden">
+      <ChatHeader simulation={simulation} onOpenPanel={() => setPanelOpen(true)} />
+      <div className="flex-1 min-h-0">
+        <ChatBot simulation={simulation} world={world} />
+      </div>
+
+      <Drawer
+        open={panelOpen}
+        onClose={() => setPanelOpen(false)}
+        title="시뮬 상태 · 기억"
+      >
+        <div className="flex gap-1 mb-3">
+          <button
+            className={cn(
+              "px-3 py-1.5 rounded-pill text-xs",
+              panelTab === "stats"
+                ? "bg-lime/15 border border-lime/40 text-lime"
+                : "bg-bg-soft border border-bg-border text-ink-soft"
+            )}
+            onClick={() => setPanelTab("stats")}
+          >
+            국가 상태
+          </button>
+          <button
+            className={cn(
+              "px-3 py-1.5 rounded-pill text-xs",
+              panelTab === "memory"
+                ? "bg-lime/15 border border-lime/40 text-lime"
+                : "bg-bg-soft border border-bg-border text-ink-soft"
+            )}
+            onClick={() => setPanelTab("memory")}
+          >
+            기억 / 유저노트
+          </button>
         </div>
-        <span className="text-ink-dim">AI와 대화하며 세계관을 진행하세요.</span>
-      </div>
-      <div className="grid grid-cols-12 gap-4 h-[calc(100vh-8.5rem)]">
-        <aside className="col-span-12 lg:col-span-3 overflow-auto">
+
+        {panelTab === "stats" && (
           <StatPanel simulation={simulation} world={world} />
-        </aside>
-        <section className="col-span-12 lg:col-span-6 card overflow-hidden">
-          <ChatBot simulation={simulation} world={world} />
-        </section>
-        <aside className="col-span-12 lg:col-span-3 overflow-hidden">
-          <SidePanels simId={simulation.id} />
-        </aside>
-      </div>
+        )}
+        {panelTab === "memory" && <SidePanels simId={simulation.id} />}
+      </Drawer>
     </div>
   );
 }

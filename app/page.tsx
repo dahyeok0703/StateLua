@@ -1,153 +1,166 @@
 "use client";
 
 import Link from "next/link";
-import {
-  ArrowRight,
-  Database,
-  Scroll,
-  Brain,
-  Coins,
-  Sparkles,
-  Layers,
-  MessageSquare,
-} from "lucide-react";
 import { useEffect, useState } from "react";
 import { ensureInitialized, getSimulations } from "@/lib/store";
+import type { Simulation } from "@/lib/types";
+import {
+  Crown,
+  Swords,
+  Wand2,
+  CircleDot,
+  HeartPulse,
+  ChevronRight,
+  Sparkles,
+  Plus,
+} from "lucide-react";
+import { ChatbotCard } from "@/components/ChatbotCard";
 
-export default function LandingPage() {
-  const [demoId, setDemoId] = useState<string | null>(null);
+const HOME_CHATBOTS = [
+  {
+    id: "nation",
+    name: "국가 운영 시뮬 베타",
+    desc: "대통령, 총리, 국왕, 지도자가 되어 AI와 국가를 운영하세요.",
+    icon: <Crown className="w-5 h-5" />,
+    available: true,
+    href: "/new",
+  },
+  {
+    id: "wuxia",
+    name: "무협 시뮬",
+    desc: "문파, 강호, 무공, 세력 다툼을 AI와 진행합니다.",
+    icon: <Swords className="w-5 h-5" />,
+    available: false,
+  },
+  {
+    id: "fantasy",
+    name: "판타지 시뮬",
+    desc: "왕국, 마법, 용사, 전쟁이 있는 세계를 진행합니다.",
+    icon: <Wand2 className="w-5 h-5" />,
+    available: false,
+  },
+  {
+    id: "soccer",
+    name: "축구선수 시뮬",
+    desc: "선수 커리어, 이적, 경기, 언론 반응을 시뮬레이션합니다.",
+    icon: <CircleDot className="w-5 h-5" />,
+    available: false,
+  },
+  {
+    id: "life",
+    name: "인생 시뮬",
+    desc: "현실적인 선택과 결과를 AI와 이어갑니다.",
+    icon: <HeartPulse className="w-5 h-5" />,
+    available: false,
+  },
+];
+
+export default function HomePage() {
+  const [sims, setSims] = useState<Simulation[]>([]);
 
   useEffect(() => {
     ensureInitialized();
-    const sims = getSimulations();
-    if (sims.length > 0) setDemoId(sims[0].id);
+    const refresh = () => setSims(getSimulations());
+    refresh();
+    window.addEventListener("simora:update", refresh);
+    return () => window.removeEventListener("simora:update", refresh);
   }, []);
 
+  const recent = sims
+    .slice()
+    .sort((a, b) => b.updated_at.localeCompare(a.updated_at))
+    .slice(0, 3);
+
   return (
-    <div className="mx-auto max-w-6xl px-4 py-14 md:py-20">
-      <section className="text-center space-y-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/30 text-accent text-xs">
-          <Sparkles className="w-3.5 h-3.5" />
-          Simora — AI 시뮬레이션 챗봇 플랫폼
+    <div className="px-5 pt-3 pb-6 space-y-7">
+      {/* Hero */}
+      <section className="space-y-2 pt-2">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill bg-lime/10 border border-lime/30 text-lime text-[11px]">
+          <Sparkles className="w-3 h-3" />
+          AI 시뮬레이션 챗봇
         </div>
-        <h1 className="text-3xl md:text-5xl font-bold tracking-tight leading-tight">
-          당신이 만든 설정으로
+        <h1 className="text-2xl font-bold tracking-tight leading-tight">
+          설정을 쓰고,
           <br />
-          <span className="text-accent">AI 챗봇</span>이 움직입니다.
+          <span className="text-lime">AI</span>와 대화하세요.
         </h1>
-        <p className="text-ink-soft md:text-lg max-w-2xl mx-auto leading-relaxed">
-          Simora는 유저노트, 사건 로그, 인물 기억, 세계 상태를 바탕으로 장기 대화를
-          이어가는 AI 시뮬레이션 챗봇 플랫폼입니다. 현재는 첫 번째 베타 모드로{" "}
-          <span className="text-ink">국가 운영 시뮬 챗봇</span>을 제공합니다.
+        <p className="text-sm text-ink-soft">
+          Simora는 유저노트를 기억하며 이어지는 AI 시뮬레이션 챗봇 앱입니다.
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <Link href="/new" className="btn-primary text-base px-5 py-2.5">
-            국가 운영 시뮬 시작하기
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-          <Link
-            href={demoId ? `/sim/${demoId}` : "/new"}
-            className="btn-outline text-base px-5 py-2.5"
-          >
-            데모 챗봇 체험하기
-          </Link>
-          <Link href="/new" className="btn-ghost text-base px-5 py-2.5">
-            내 시뮬레이션 만들기
-          </Link>
-        </div>
-        <div className="text-xs text-ink-dim pt-2">
-          신규 가입 시 <span className="text-accent">2,000C</span> 무료 지급 · 구독 없음 · 결제는 데모 모드 (Mock)
-        </div>
       </section>
 
-      <section className="mt-16 md:mt-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
-        <FeatureCard
-          icon={<Scroll className="w-5 h-5" />}
-          title="유저노트 기반 챗봇"
-          body="원하는 세계관, 규칙, 인물, 상황을 유저노트에 적으면 AI가 그 설정을 바탕으로 대화를 이어갑니다."
-        />
-        <FeatureCard
-          icon={<Brain className="w-5 h-5" />}
-          title="장기 기억"
-          body="사건 로그, 인물 관계, 세계 상태를 저장해 긴 시뮬레이션 대화가 끊기지 않도록 설계합니다."
-        />
-        <FeatureCard
-          icon={<Database className="w-5 h-5" />}
-          title="AI 자동 DB"
-          body="AI가 유저노트와 대화 내용을 바탕으로 인물, 조직, 지역, 사건을 자동 정리합니다."
-        />
-        <FeatureCard
-          icon={<Layers className="w-5 h-5" />}
-          title="다양한 시뮬레이션 확장"
-          body="현재는 국가 운영 시뮬 베타를 제공하며, 이후 무협, 판타지, 스포츠, 인생 시뮬 등으로 확장할 수 있습니다."
-        />
-        <FeatureCard
-          icon={<Coins className="w-5 h-5" />}
-          title="크레딧 기반 사용"
-          body="구독제 없이 필요한 만큼 루아 크레딧을 사용합니다. 대화 모드와 출력량에 따라 소모량이 달라집니다."
-        />
-      </section>
-
-      <section className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="card p-6 md:p-8">
-          <div className="flex items-center gap-2 text-accent text-xs mb-3">
-            <MessageSquare className="w-4 h-4" />
-            CHAT-FIRST
-          </div>
-          <h2 className="text-xl font-semibold mb-2">챗봇과 대화하듯 진행하는 장기 기억형 시뮬레이션</h2>
-          <p className="text-ink-soft text-sm leading-relaxed">
-            Simora는 “다음” 버튼을 누르는 게임이 아닙니다. 메신저처럼 AI와 자유롭게
-            대화하며 세계관을 진행합니다. AI는 당신이 적은 설정과 지금까지 일어난
-            사건을 기억하면서 다음 응답을 만듭니다.
-          </p>
-        </div>
-        <div className="card p-6 md:p-8">
-          <div className="flex items-center gap-2 text-info text-xs mb-3">
-            <Layers className="w-4 h-4" />
-            ROADMAP
-          </div>
-          <h2 className="text-xl font-semibold mb-2">앞으로 추가될 시뮬 챗봇</h2>
-          <div className="flex flex-wrap gap-1.5">
-            <span className="badge-accent">국가 운영 시뮬 · BETA</span>
-            <span className="badge">무협 시뮬 · Coming Soon</span>
-            <span className="badge">판타지 시뮬 · Coming Soon</span>
-            <span className="badge">축구선수 시뮬 · Coming Soon</span>
-            <span className="badge">인생 시뮬 · Coming Soon</span>
-            <span className="badge">기업 운영 시뮬 · Coming Soon</span>
-            <span className="badge">대체역사 시뮬 · Coming Soon</span>
-            <span className="badge">자유 시뮬 · Coming Soon</span>
-          </div>
-          <div className="mt-4">
-            <Link href="/chatbots" className="text-accent text-sm hover:underline">
-              시뮬 챗봇 목록 보기 →
+      {/* Continue chatting */}
+      {recent.length > 0 && (
+        <section className="space-y-2.5">
+          <div className="flex items-center justify-between px-1">
+            <h2 className="text-sm font-semibold text-ink">이어서 대화</h2>
+            <Link href="/my" className="text-[11px] text-ink-dim hover:text-lime inline-flex items-center gap-0.5">
+              전체 <ChevronRight className="w-3 h-3" />
             </Link>
           </div>
+          <div className="space-y-2">
+            {recent.map((s) => (
+              <Link
+                key={s.id}
+                href={`/sim/${s.id}`}
+                className="card-lg p-3.5 flex items-center gap-3 hover:border-lime/40 hover:-translate-y-0.5 active:scale-[0.99] transition-all"
+              >
+                <div className="avatar bg-lime/15 border border-lime/40 text-lime">
+                  <Crown className="w-5 h-5" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-1.5 truncate">
+                    <span className="font-semibold text-ink truncate">{s.title}</span>
+                    <span className="badge-accent shrink-0">BETA</span>
+                  </div>
+                  <div className="text-[11px] text-ink-soft mt-0.5 truncate">
+                    {s.leader_role} · {s.leader_name} · {s.current_date_label}
+                  </div>
+                </div>
+                <ChevronRight className="w-4 h-4 text-ink-dim" />
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Chatbot list */}
+      <section className="space-y-2.5">
+        <div className="flex items-center justify-between px-1">
+          <h2 className="text-sm font-semibold text-ink">시뮬 챗봇</h2>
+          <Link
+            href="/chatbots"
+            className="text-[11px] text-ink-dim hover:text-lime inline-flex items-center gap-0.5"
+          >
+            모두 보기 <ChevronRight className="w-3 h-3" />
+          </Link>
+        </div>
+        <div className="space-y-2">
+          {HOME_CHATBOTS.map((c) => (
+            <ChatbotCard
+              key={c.id}
+              name={c.name}
+              desc={c.desc}
+              icon={c.icon}
+              available={c.available}
+              href={c.href}
+            />
+          ))}
         </div>
       </section>
 
-      <section className="mt-10 text-center text-xs text-ink-dim">
-        Simora by PeixeLua · 시뮬레이션상 결과만 출력되며 실제 정치 선동·범죄 조언과 무관합니다.
-      </section>
-    </div>
-  );
-}
+      {/* Quick create */}
+      <Link
+        href="/new"
+        className="btn-primary w-full justify-center text-base py-3"
+      >
+        <Plus className="w-4 h-4" />
+        내 시뮬레이션 만들기
+      </Link>
 
-function FeatureCard({
-  icon,
-  title,
-  body,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  body: string;
-}) {
-  return (
-    <div className="card p-4 space-y-2 hover:border-accent/40 transition-colors">
-      <div className="w-9 h-9 rounded-md bg-accent/10 border border-accent/30 flex items-center justify-center text-accent">
-        {icon}
-      </div>
-      <div className="font-semibold text-ink">{title}</div>
-      <div className="text-xs text-ink-soft leading-relaxed">{body}</div>
+      <p className="text-[10px] text-ink-dim text-center">
+        Simora by PeixeLua · 시뮬레이션상 결과만 출력됩니다.
+      </p>
     </div>
   );
 }
