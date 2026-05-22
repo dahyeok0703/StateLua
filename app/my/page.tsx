@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ensureInitialized, getSimulations } from "@/lib/store";
 import type { Simulation } from "@/lib/types";
-import { Crown, Plus, ChevronRight, MessageCircle } from "lucide-react";
+import { Crown, Plus, MessageCircle } from "lucide-react";
 
 export default function MySimulationsPage() {
   const [sims, setSims] = useState<Simulation[]>([]);
@@ -20,22 +20,22 @@ export default function MySimulationsPage() {
   const sorted = sims.slice().sort((a, b) => b.updated_at.localeCompare(a.updated_at));
 
   return (
-    <div className="px-5 pt-3 pb-6 space-y-4">
-      <header className="flex items-end justify-between pt-1">
+    <div className="mx-auto max-w-6xl px-4 py-8 md:py-10 space-y-6">
+      <header className="flex items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold">채팅</h1>
-          <p className="text-xs text-ink-soft mt-0.5">
+          <h1 className="text-2xl font-bold">내 채팅</h1>
+          <p className="text-sm text-ink-soft mt-1">
             내가 만든 시뮬 챗봇을 이어서 진행하세요.
           </p>
         </div>
-        <Link href="/new" className="btn-primary text-xs px-3 py-2">
-          <Plus className="w-3.5 h-3.5" />
-          새로 만들기
+        <Link href="/new" className="btn-primary shrink-0">
+          <Plus className="w-4 h-4" />
+          새 시뮬레이션
         </Link>
       </header>
 
       {sorted.length === 0 ? (
-        <div className="card-lg p-8 text-center space-y-3">
+        <div className="card-lg p-10 text-center space-y-3">
           <div className="avatar bg-bg-soft text-ink-dim mx-auto">
             <MessageCircle className="w-5 h-5" />
           </div>
@@ -47,29 +47,37 @@ export default function MySimulationsPage() {
           </Link>
         </div>
       ) : (
-        <div className="space-y-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           {sorted.map((s) => (
             <Link
               key={s.id}
               href={`/sim/${s.id}`}
-              className="card-lg p-3.5 flex items-center gap-3 hover:border-lime/40 hover:-translate-y-0.5 active:scale-[0.99] transition-all"
+              className="card-lg p-4 hover:border-lime/40 transition-colors block"
             >
-              <div className="avatar bg-lime/15 border border-lime/40 text-lime">
-                <Crown className="w-5 h-5" />
+              <div className="flex items-center gap-3">
+                <div className="avatar bg-lime/15 border border-lime/30 text-lime">
+                  <Crown className="w-5 h-5" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-semibold text-ink truncate">{s.title}</span>
+                    <span className="badge-accent shrink-0">BETA</span>
+                  </div>
+                  <div className="text-[11px] text-ink-soft mt-0.5 truncate">
+                    {s.leader_role} · {s.leader_name}
+                  </div>
+                </div>
               </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-1.5 truncate">
-                  <span className="font-semibold text-ink truncate">{s.title}</span>
-                  <span className="badge-accent shrink-0">BETA</span>
-                </div>
-                <div className="text-[11px] text-ink-soft mt-0.5 truncate">
-                  {s.leader_role} · {s.leader_name} · {s.country_name}
-                </div>
-                <div className="text-[10px] text-ink-dim mt-0.5">
-                  최근 업데이트 {new Date(s.updated_at).toLocaleString("ko-KR")}
-                </div>
+              <div className="mt-3 flex flex-wrap gap-1">
+                <span className="badge">{s.genre}</span>
+                <span className="badge">{s.realism_level}</span>
               </div>
-              <ChevronRight className="w-4 h-4 text-ink-dim shrink-0" />
+              <div className="mt-2 text-[11px] text-ink-dim">
+                {s.country_name} · {s.current_date_label}
+              </div>
+              <div className="mt-1 text-[10px] text-ink-dim">
+                최근 업데이트 {new Date(s.updated_at).toLocaleString("ko-KR")}
+              </div>
             </Link>
           ))}
         </div>

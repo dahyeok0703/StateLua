@@ -29,7 +29,7 @@ export function Drawer({
         className="flex-1 bg-black/55 backdrop-blur-sm animate-fade-up"
         onClick={onClose}
       />
-      <div className="bg-bg-card border-t border-bg-border rounded-t-[28px] max-h-[78%] flex flex-col shadow-frame animate-fade-up">
+      <div className="bg-bg-card border-t border-bg-border rounded-t-2xl max-h-[78%] flex flex-col animate-fade-up">
         <div className="flex items-center justify-between px-5 pt-4 pb-2">
           <div className="w-10 h-1 rounded-full bg-bg-border mx-auto absolute left-0 right-0 top-2" />
           <h3 className="text-sm font-semibold text-ink mt-2">{title}</h3>

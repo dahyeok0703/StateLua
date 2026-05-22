@@ -19,14 +19,6 @@ import { cn } from "@/lib/utils";
 const MODES: ChatMode[] = ["quick", "normal", "detailed", "advanced", "master"];
 const OUTPUTS: OutputLength[] = ["short", "default", "long", "veryLong", "max"];
 
-const SHORT_MODE: Record<ChatMode, string> = {
-  quick: "빠른",
-  normal: "기본",
-  detailed: "상세",
-  advanced: "고급",
-  master: "마스터",
-};
-
 export default function SettingsPage() {
   const [defMode, setDefMode] = useState<ChatMode>("normal");
   const [defOutput, setDefOutput] = useState<OutputLength>("default");
@@ -48,20 +40,16 @@ export default function SettingsPage() {
   }, []);
 
   return (
-    <div className="px-5 pt-3 pb-6 space-y-5">
-      <header className="space-y-0.5 pt-1">
-        <h1 className="text-xl font-bold">설정</h1>
-        <p className="text-xs text-ink-soft">
+    <div className="mx-auto max-w-3xl px-4 py-8 md:py-10 space-y-6">
+      <header className="space-y-1">
+        <h1 className="text-2xl font-bold">설정</h1>
+        <p className="text-sm text-ink-soft">
           기본 대화 모드와 자동 기억 동작을 조정합니다.
         </p>
       </header>
 
-      <section className="card-lg p-4 space-y-3">
-        <div className="flex items-baseline justify-between px-1">
-          <h2 className="text-sm font-semibold">기본 대화 모드</h2>
-          <span className="text-[10px] text-ink-dim">{MODE_DESC[defMode]}</span>
-        </div>
-        <div className="flex flex-wrap gap-1.5">
+      <Section title="기본 대화 모드" desc="새 메시지를 보낼 때 자동 선택되는 모드입니다.">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
           {MODES.map((m) => (
             <button
               key={m}
@@ -69,20 +57,24 @@ export default function SettingsPage() {
                 setDefMode(m);
                 saveSettings({ default_mode: m });
               }}
-              className={defMode === m ? "chip-on" : "chip-off"}
+              className={cn(
+                "card-soft p-3 text-left transition-colors",
+                defMode === m
+                  ? "border-lime/50 bg-lime/8"
+                  : "hover:border-bg-hover"
+              )}
             >
-              {SHORT_MODE[m]}
+              <div className="font-medium text-ink text-sm">{MODE_LABEL[m]}</div>
+              <div className="text-[11px] text-ink-dim mt-1 leading-relaxed">
+                {MODE_DESC[m]}
+              </div>
             </button>
           ))}
         </div>
-      </section>
+      </Section>
 
-      <section className="card-lg p-4 space-y-3">
-        <div className="flex items-baseline justify-between px-1">
-          <h2 className="text-sm font-semibold">기본 출력량</h2>
-          <span className="text-[10px] text-ink-dim">{OUTPUT_DESC[defOutput]}</span>
-        </div>
-        <div className="flex flex-wrap gap-1.5">
+      <Section title="기본 출력량">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
           {OUTPUTS.map((o) => (
             <button
               key={o}
@@ -90,19 +82,26 @@ export default function SettingsPage() {
                 setDefOutput(o);
                 saveSettings({ default_output: o });
               }}
-              className={defOutput === o ? "chip-info-on" : "chip-off"}
+              className={cn(
+                "card-soft p-3 text-left transition-colors",
+                defOutput === o
+                  ? "border-info/50 bg-info/8"
+                  : "hover:border-bg-hover"
+              )}
             >
-              {OUTPUT_LABEL[o]}
+              <div className="font-medium text-ink text-sm">{OUTPUT_LABEL[o]}</div>
+              <div className="text-[11px] text-ink-dim mt-1 leading-relaxed">
+                {OUTPUT_DESC[o]}
+              </div>
             </button>
           ))}
         </div>
-      </section>
+      </Section>
 
-      <section className="card-lg p-4 space-y-1">
-        <h2 className="text-sm font-semibold px-1 mb-2">자동 기억</h2>
+      <Section title="자동 기억">
         <Toggle
           label="자동 사건 로그 저장"
-          desc="AI 응답에서 추출된 새 사건을 사건 로그에 자동 기록"
+          desc="AI 응답에서 추출된 새 사건을 사건 로그에 자동 기록합니다."
           checked={autoEv}
           onChange={(v) => {
             setAutoEv(v);
@@ -111,18 +110,17 @@ export default function SettingsPage() {
         />
         <Toggle
           label="자동 DB 업데이트"
-          desc="수치 변화 / 인물 / 조직 / 외교 변경을 자동 반영"
+          desc="수치 변화, 인물, 조직, 외교 변경을 자동 반영합니다."
           checked={autoDB}
           onChange={(v) => {
             setAutoDB(v);
             saveSettings({ auto_db_update: v });
           }}
         />
-      </section>
+      </Section>
 
-      <section className="card-lg p-4">
-        <h2 className="text-sm font-semibold px-1 mb-2">AI 모드 상태</h2>
-        <div className="card-soft p-3 text-xs flex items-center justify-between">
+      <Section title="AI 모드 상태">
+        <div className="card-soft p-3 flex items-center justify-between text-sm">
           <span>
             현재{" "}
             <span className={cn("font-semibold", mock ? "text-warn" : "text-ok")}>
@@ -132,22 +130,18 @@ export default function SettingsPage() {
           <span
             className={cn(
               "w-2 h-2 rounded-full",
-              mock ? "bg-warn animate-pulse" : "bg-ok"
+              mock ? "bg-warn" : "bg-ok"
             )}
           />
         </div>
-        <div className="text-[10px] text-ink-dim mt-2 px-1">
+        <div className="text-[11px] text-ink-dim mt-2">
           OPENAI_API_KEY / ANTHROPIC_API_KEY 환경변수를 설정하면 자동으로 실제 모델로 전환됩니다.
         </div>
-      </section>
+      </Section>
 
-      <section className="card-lg p-4 space-y-2">
-        <h2 className="text-sm font-semibold px-1">데이터</h2>
-        <p className="text-[11px] text-ink-dim px-1">
-          로컬에 저장된 모든 시뮬레이션, 메시지, 크레딧 내역을 초기화합니다.
-        </p>
+      <Section title="데이터" desc="로컬에 저장된 모든 시뮬레이션, 메시지, 크레딧 내역을 초기화합니다.">
         <button
-          className="btn-danger w-full"
+          className="btn-danger"
           onClick={() => {
             if (confirm("정말 모든 로컬 데이터를 초기화하시겠습니까?")) {
               resetAll();
@@ -157,12 +151,32 @@ export default function SettingsPage() {
         >
           전체 초기화
         </button>
-      </section>
+      </Section>
 
-      <p className="text-[10px] text-ink-dim text-center pt-2">
+      <p className="text-[11px] text-ink-dim text-center pt-2">
         Simora by PeixeLua
       </p>
     </div>
+  );
+}
+
+function Section({
+  title,
+  desc,
+  children,
+}: {
+  title: string;
+  desc?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="card-lg p-5 space-y-3">
+      <div>
+        <h2 className="font-semibold text-ink">{title}</h2>
+        {desc && <p className="text-xs text-ink-dim mt-1">{desc}</p>}
+      </div>
+      {children}
+    </section>
   );
 }
 
@@ -178,7 +192,7 @@ function Toggle({
   onChange: (v: boolean) => void;
 }) {
   return (
-    <label className="flex items-start justify-between gap-3 cursor-pointer py-2.5 px-1">
+    <label className="flex items-start justify-between gap-3 cursor-pointer py-2">
       <div className="min-w-0">
         <div className="text-sm text-ink">{label}</div>
         {desc && <div className="text-[11px] text-ink-dim mt-0.5">{desc}</div>}
@@ -190,7 +204,6 @@ function Toggle({
           "w-11 h-6 rounded-pill transition-colors shrink-0 relative",
           checked ? "bg-lime" : "bg-bg-border"
         )}
-        style={checked ? { boxShadow: "0 0 16px rgba(163,255,18,0.35)" } : undefined}
       >
         <span
           className={cn(

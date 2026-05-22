@@ -132,7 +132,7 @@ export function ChatInputBar({
           className={cn(
             "w-10 h-10 rounded-pill border flex items-center justify-center shrink-0 transition-all",
             open
-              ? "bg-lime/15 border-lime/40 text-lime"
+              ? "bg-lime/10 border-lime/40 text-lime"
               : "bg-bg-soft border-bg-border text-ink-soft hover:text-ink"
           )}
           aria-label="모드 설정"
@@ -168,7 +168,7 @@ export function ChatInputBar({
           className={cn(
             "h-10 px-3.5 rounded-pill shrink-0 inline-flex items-center gap-1.5 font-semibold text-sm transition-all",
             canSend
-              ? "bg-lime text-lime-ink shadow-glow active:scale-[0.97]"
+              ? "bg-lime text-lime-ink hover:bg-lime-soft"
               : "bg-bg-soft text-ink-dim border border-bg-border"
           )}
           aria-label="보내기"

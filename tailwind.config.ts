@@ -10,40 +10,37 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Outer page background (behind app frame)
-        page: "#05080a",
-        // Inside-app surfaces
+        page: "#0a0e0a",
         bg: {
-          DEFAULT: "#090d0a",
-          soft: "#111611",
+          DEFAULT: "#0c110c",
+          soft: "#141a14",
           card: "#171d17",
-          border: "#273127",
-          hover: "#1c241c",
-          muted: "#1d241d",
+          border: "#222a22",
+          hover: "#1a201a",
+          muted: "#181f18",
         },
-        // Lime accent system (replaces yellow)
+        // Soft pastel green system (no neon)
         lime: {
-          DEFAULT: "#A3FF12",
-          soft: "#C8FF5A",
-          deep: "#6FD600",
-          neon: "#7CFF6B",
-          ink: "#071007",
+          DEFAULT: "#86efac",
+          soft: "#bbf7d0",
+          deep: "#4ade80",
+          neon: "#86efac",
+          ink: "#052e1a",
         },
-        // Backwards-compatible semantic name
         accent: {
-          DEFAULT: "#A3FF12",
-          soft: "#C8FF5A",
-          dim: "#6FD600",
-          neon: "#7CFF6B",
+          DEFAULT: "#86efac",
+          soft: "#bbf7d0",
+          dim: "#4ade80",
+          neon: "#86efac",
         },
         ink: {
-          DEFAULT: "#F3F7F1",
-          soft: "#AAB5A7",
-          dim: "#707A6D",
+          DEFAULT: "#f5f8f4",
+          soft: "#b6bfb2",
+          dim: "#7a8377",
         },
-        danger: "#ff5469",
-        ok: "#7CFF6B",
-        warn: "#ffb84c",
+        danger: "#f87171",
+        ok: "#86efac",
+        warn: "#fbbf24",
         info: "#7dd3fc",
       },
       fontFamily: {
@@ -59,13 +56,6 @@ const config: Config = {
       },
       borderRadius: {
         pill: "9999px",
-        app: "32px",
-      },
-      boxShadow: {
-        glow: "0 0 0 1px rgba(163,255,18,0.28), 0 0 28px rgba(163,255,18,0.18)",
-        "glow-soft": "0 0 18px rgba(163,255,18,0.16)",
-        frame:
-          "0 0 0 1px rgba(255,255,255,0.04), 0 30px 80px -20px rgba(0,0,0,0.6), 0 0 0 1px rgba(124,255,107,0.04)",
       },
       keyframes: {
         "fade-up": {

@@ -4,35 +4,28 @@
 
 :root {
   color-scheme: dark;
-  --background: #090d0a;
-  --foreground: #f3f7f1;
+  --background: #0c110c;
+  --foreground: #f5f8f4;
   --card: #171d17;
-  --card-foreground: #f3f7f1;
-  --primary: #a3ff12;
-  --primary-foreground: #071007;
+  --card-foreground: #f5f8f4;
+  --primary: #86efac;
+  --primary-foreground: #052e1a;
   --secondary: #171d17;
   --secondary-foreground: #dce6d8;
-  --muted: #1d241d;
-  --muted-foreground: #aab5a7;
-  --accent: #7cff6b;
-  --accent-foreground: #071007;
-  --border: #273127;
-  --ring: #a3ff12;
+  --muted: #181f18;
+  --muted-foreground: #b6bfb2;
+  --accent: #bbf7d0;
+  --accent-foreground: #052e1a;
+  --border: #222a22;
+  --ring: #86efac;
 }
 
 html,
 body {
-  background-color: #05080a;
+  background-color: var(--background);
   color: var(--foreground);
   min-height: 100vh;
   -webkit-tap-highlight-color: transparent;
-}
-
-body {
-  background:
-    radial-gradient(1200px 600px at 20% -10%, rgba(124,255,107,0.07), transparent 60%),
-    radial-gradient(900px 500px at 100% 110%, rgba(111,214,0,0.05), transparent 60%),
-    #05080a;
 }
 
 * {
@@ -40,61 +33,38 @@ body {
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #273127;
+  background: #222a22;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3a4a3a;
+  background: #2d3a2d;
 }
 
 @layer components {
-  /* === App frame: mobile-app-style centered container === */
-  .app-frame {
-    @apply mx-auto bg-bg w-full;
-    max-width: 560px;
-    min-height: 100vh;
-  }
-  @screen md {
-    .app-frame {
-      border-radius: 32px;
-      border: 1px solid #1a201a;
-      margin-top: 16px;
-      margin-bottom: 16px;
-      min-height: calc(100vh - 32px);
-      box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.03),
-        0 28px 80px -16px rgba(0, 0, 0, 0.7),
-        0 0 0 1px rgba(124, 255, 107, 0.05);
-      overflow: hidden;
-    }
-  }
-
   /* === Cards === */
   .card {
-    @apply bg-bg-card border border-bg-border rounded-2xl;
+    @apply bg-bg-card border border-bg-border rounded-xl;
   }
   .card-soft {
-    @apply bg-bg-soft border border-bg-border rounded-2xl;
+    @apply bg-bg-soft border border-bg-border rounded-xl;
   }
   .card-lg {
-    @apply bg-bg-card border border-bg-border;
-    border-radius: 24px;
+    @apply bg-bg-card border border-bg-border rounded-2xl;
   }
 
-  /* === Buttons (pill-first) === */
+  /* === Buttons === */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-pill font-medium transition-all text-sm select-none;
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors text-sm select-none;
   }
   .btn-primary {
-    @apply btn bg-lime text-lime-ink hover:bg-lime-soft active:scale-[0.98];
-    box-shadow: 0 0 0 1px rgba(163, 255, 18, 0.35), 0 0 24px rgba(163, 255, 18, 0.18);
+    @apply btn bg-lime text-lime-ink hover:bg-lime-soft;
   }
   .btn-outline {
     @apply btn border border-bg-border text-ink hover:border-lime/40 hover:bg-bg-hover;
@@ -131,7 +101,7 @@ body {
 
   /* === Inputs === */
   .input {
-    @apply w-full bg-bg-soft border border-bg-border rounded-2xl px-3.5 py-2.5 text-ink placeholder:text-ink-dim focus:outline-none focus:border-lime/50;
+    @apply w-full bg-bg-soft border border-bg-border rounded-lg px-3 py-2 text-ink placeholder:text-ink-dim focus:outline-none focus:border-lime/50;
   }
   .label {
     @apply block text-xs font-medium text-ink-soft mb-1.5;
@@ -139,37 +109,19 @@ body {
 
   /* === Chip (mode/output) === */
   .chip {
-    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-pill text-xs border transition-all select-none cursor-pointer whitespace-nowrap;
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-pill text-xs border transition-colors select-none cursor-pointer whitespace-nowrap;
   }
   .chip-off {
     @apply chip bg-bg-soft border-bg-border text-ink-soft hover:text-ink hover:border-bg-hover;
   }
   .chip-on {
-    @apply chip bg-lime/15 border-lime/60 text-lime;
-    box-shadow: 0 0 18px rgba(163, 255, 18, 0.18);
+    @apply chip bg-lime/15 border-lime/50 text-lime;
   }
   .chip-info-on {
-    @apply chip bg-info/15 border-info/50 text-info;
+    @apply chip bg-info/15 border-info/40 text-info;
   }
 
-  /* === Tabs (used inside pages) === */
-  .tab {
-    @apply px-3 py-1.5 rounded-pill text-xs text-ink-soft hover:text-ink hover:bg-bg-hover cursor-pointer;
-  }
-  .tab-active {
-    @apply tab bg-bg-hover text-ink;
-  }
-
-  /* === Bottom tab bar === */
-  .bottom-tab {
-    @apply flex flex-col items-center justify-center gap-0.5 px-3 py-1.5 rounded-pill text-[11px] text-ink-dim transition-colors;
-  }
-  .bottom-tab-active {
-    @apply bottom-tab text-lime bg-lime/15;
-    box-shadow: 0 0 14px rgba(163, 255, 18, 0.16);
-  }
-
-  /* === Avatar circles === */
+  /* === Avatar === */
   .avatar {
     @apply w-10 h-10 rounded-pill flex items-center justify-center font-semibold text-sm shrink-0;
   }
@@ -179,36 +131,35 @@ body {
 .prose-sim h1,
 .prose-sim h2,
 .prose-sim h3 {
-  color: #f3f7f1;
+  color: #f5f8f4;
   font-weight: 600;
   margin-top: 0.75rem;
   margin-bottom: 0.4rem;
 }
 .prose-sim h1 { font-size: 1.02rem; }
 .prose-sim h2 { font-size: 0.98rem; }
-.prose-sim h3 { font-size: 0.92rem; color: #c8ff5a; }
+.prose-sim h3 { font-size: 0.92rem; color: #bbf7d0; }
 .prose-sim p { margin: 0.35rem 0; line-height: 1.65; color: #dce6d8; }
 .prose-sim ul, .prose-sim ol { margin: 0.35rem 0 0.35rem 1.1rem; color: #dce6d8; }
 .prose-sim li { margin: 0.18rem 0; }
-.prose-sim strong { color: #a3ff12; }
+.prose-sim strong { color: #86efac; }
 .prose-sim code {
-  background: #090d0a;
+  background: #0c110c;
   padding: 0.05rem 0.3rem;
   border-radius: 6px;
   font-size: 0.85em;
-  color: #c8ff5a;
+  color: #bbf7d0;
 }
-.prose-sim hr { border-color: #273127; margin: 0.65rem 0; }
+.prose-sim hr { border-color: #222a22; margin: 0.65rem 0; }
 .prose-sim blockquote {
-  border-left: 3px solid #273127;
+  border-left: 3px solid #222a22;
   padding-left: 0.7rem;
-  color: #aab5a7;
+  color: #b6bfb2;
   margin: 0.5rem 0;
 }
 
-/* Soft fade-in for chat messages */
 .msg-in { animation: fade-up 200ms ease-out; }
 @keyframes fade-up {
-  0% { opacity: 0; transform: translateY(6px); }
+  0% { opacity: 0; transform: translateY(4px); }
   100% { opacity: 1; transform: translateY(0); }
 }

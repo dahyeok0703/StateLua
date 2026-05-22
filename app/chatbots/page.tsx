@@ -74,15 +74,16 @@ const CHATBOTS = [
 
 export default function ChatbotsPage() {
   return (
-    <div className="px-5 pt-3 pb-6 space-y-4">
-      <header className="space-y-1 pt-1">
-        <h1 className="text-xl font-bold">탐색</h1>
-        <p className="text-xs text-ink-soft">
-          AI 시뮬레이션 챗봇 목록. 현재는 국가 운영 시뮬 베타를 제공합니다.
+    <div className="mx-auto max-w-6xl px-4 py-8 md:py-10 space-y-6">
+      <header className="space-y-1">
+        <h1 className="text-2xl font-bold">시뮬 챗봇 탐색</h1>
+        <p className="text-sm text-ink-soft">
+          Simora에서 제공하는 AI 시뮬레이션 챗봇 목록입니다. 현재는 국가 운영 시뮬
+          베타를 제공합니다.
         </p>
       </header>
 
-      <div className="space-y-2">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         {CHATBOTS.map((c) => (
           <ChatbotCard
             key={c.id}

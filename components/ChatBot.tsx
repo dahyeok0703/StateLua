@@ -210,7 +210,7 @@ export function ChatBot({
         ))}
         {busy && (
           <div className="flex items-start gap-2 msg-in">
-            <div className="avatar bg-lime/15 border border-lime/40 text-lime !w-7 !h-7">
+            <div className="avatar bg-lime/10 border border-lime/30 text-lime !w-7 !h-7">
               <Crown className="w-3.5 h-3.5" />
             </div>
             <div className="bg-bg-card border border-bg-border rounded-2xl rounded-tl-md px-3.5 py-2.5 text-xs text-ink-soft inline-flex items-center gap-2">
@@ -250,10 +250,10 @@ function MessageBubble({ msg }: { msg: ChatMessage }) {
   if (msg.role === "user") {
     return (
       <div className="flex justify-end msg-in">
-        <div className="max-w-[82%] bg-lime/15 border border-lime/45 rounded-2xl rounded-tr-md px-3.5 py-2.5 text-sm text-ink whitespace-pre-wrap">
+        <div className="max-w-[82%] bg-lime/10 border border-lime/30 rounded-2xl rounded-tr-md px-3.5 py-2.5 text-sm text-ink whitespace-pre-wrap">
           {msg.content}
           {(msg.mode || msg.output_length) && (
-            <div className="text-[10px] text-lime/80 mt-1.5 inline-flex gap-1.5">
+            <div className="text-[10px] text-lime/70 mt-1.5 inline-flex gap-1.5">
               {msg.mode && <span>{MODE_LABEL[msg.mode]}</span>}
               {msg.output_length && <span>· {OUTPUT_LABEL[msg.output_length]}</span>}
             </div>
@@ -264,7 +264,7 @@ function MessageBubble({ msg }: { msg: ChatMessage }) {
   }
   return (
     <div className="flex items-start gap-2 msg-in">
-      <div className="avatar bg-lime/15 border border-lime/40 text-lime !w-7 !h-7 mt-0.5">
+      <div className="avatar bg-lime/10 border border-lime/30 text-lime !w-7 !h-7 mt-0.5">
         <Crown className="w-3.5 h-3.5" />
       </div>
       <div className="max-w-[88%] bg-bg-card border border-bg-border rounded-2xl rounded-tl-md px-3.5 py-3">
